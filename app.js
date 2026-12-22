@@ -1,5 +1,4 @@
-// Subtle pointer-follow glow on Bento cards
-// Interactive Instant Search preview + Utility Strip
+// Interactive Instant Search preview
 (function setupSuiteSection() {
   const SAMPLE_FILES = [
     { name: 'Cargo.toml', path: 'C:\\dev\\WinRust\\Cargo.toml' },
@@ -32,55 +31,10 @@
     searchInput.addEventListener('input', renderWideSearch);
     renderWideSearch();
   }
-
 })();
 
-// Preload all 4 real screenshots so tab switching never flashes blank
-const SHOTS = {
-  topbar: {
-    img: 'https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/taskbar.webp',
-    alt: 'Actual screenshot of WinRust taskbar and Bar settings in Ruby theme'
-  },
-  explorer: {
-    img: 'https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/explorer.webp',
-    alt: 'Actual screenshot of rust-explorer file manager in Ruby theme'
-  },
-  settings: {
-    img: 'https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/settings.webp',
-    alt: 'Actual screenshot of WinRust Settings window'
-  },
-  taskmgr: {
-    img: 'https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/task-manager.webp',
-    alt: 'Actual screenshot of rtaskmgr-win32 Task Manager'
-  }
-};
-
-Object.values(SHOTS).forEach(s => {
-  const pre = new Image();
-  pre.src = s.img;
-});
-
-document.querySelectorAll('[data-shot]').forEach(tab => {
-  tab.addEventListener('click', () => {
-    const key = tab.getAttribute('data-shot');
-    const s = SHOTS[key];
-    if (!s) return;
-    document.querySelectorAll('[data-shot]').forEach(t => {
-      const active = t === tab;
-      t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    const img = document.getElementById('shotImg');
-    img.classList.add('fade');
-    setTimeout(() => {
-      img.src = s.img;
-      img.alt = s.alt;
-      img.classList.remove('fade');
-    }, 120);
-  });
-});
-
 // Interactive Live Benchmark Race Arena with Auto-Showcase Rail
+// Edit BENCHMARKS below to update both the race arena and the bottom metric rail.
 (function initBenchmarkArena() {
   const stage = document.getElementById('raceStage');
   if (!stage) return;
@@ -146,6 +100,16 @@ document.querySelectorAll('[data-shot]').forEach(tab => {
   const doneBadge = document.getElementById('raceDoneBadge');
   const replayBtn = document.getElementById('raceReplayBtn');
   const railItems = Array.from(document.querySelectorAll('.bench-rail-item'));
+
+  // Sync bottom rail labels from BENCHMARKS so there is a single source of truth
+  railItems.forEach(el => {
+    const b = BENCHMARKS[el.getAttribute('data-bench')];
+    if (!b) return;
+    const m = el.querySelector('.bench-rail-mult');
+    const v = el.querySelector('.bench-rail-val');
+    if (m) m.textContent = b.mult + 'x';
+    if (v) v.textContent = b.fmt(b.rustTarget);
+  });
 
   let activeKey = 'search';
   let raceRafId = null;
@@ -355,7 +319,7 @@ document.addEventListener('keydown', e => {
 });
 copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install all rust-explorer --yes'));
 
-// GitHub Contribution Scoreboard + Live Stats Refresh
+// GitHub Contribution Scoreboard + Live Stats Refresh (pauses off-screen)
 (function initGhScoreboard() {
   const grid = document.getElementById('ghBoardGrid');
   if (!grid) return;
@@ -387,7 +351,7 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     '*': ['00100','00100','11111','01110','01010','10001','00000']
   };
 
-  let slides = ['* 7,655', '552 FORKS', 'V0.8.7'];
+  let slides = ['* 8,183', '576 FORKS', 'V0.8.7'];
   const cells = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -429,6 +393,9 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
 
   let idx = 0;
   let flipTimer = null;
+  let isBoardVisible = false;
+  let hasAnimatedOnce = false;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function renderSlide(slideIdx, animate) {
     idx = slideIdx % slides.length;
@@ -453,14 +420,19 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     }
   }
 
-  function startCycle() {
+  function stopCycle() {
     clearInterval(flipTimer);
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    flipTimer = null;
+  }
+
+  function startCycle() {
+    stopCycle();
+    if (reduced || !isBoardVisible || document.hidden) return;
     flipTimer = setInterval(() => renderSlide(idx + 1, true), 5200);
   }
 
   function advance() {
-    clearInterval(flipTimer);
+    stopCycle();
     renderSlide(idx + 1, true);
     startCycle();
   }
@@ -471,8 +443,30 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
   });
 
   renderSlide(0, false);
-  setTimeout(() => renderSlide(0, true), 450);
-  startCycle();
+
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver(entries => {
+      isBoardVisible = entries.some(e => e.isIntersecting);
+      if (isBoardVisible) {
+        if (!hasAnimatedOnce) {
+          hasAnimatedOnce = true;
+          renderSlide(0, true);
+        }
+        startCycle();
+      } else {
+        stopCycle();
+      }
+    }, { threshold: 0.1 });
+    io.observe(grid);
+  } else {
+    isBoardVisible = true;
+    startCycle();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopCycle();
+    else startCycle();
+  });
 
   // Live GitHub stats refresh (public CORS-enabled API with fallback)
   Promise.all([
@@ -481,18 +475,20 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
   ]).then(([repo, rel]) => {
     if (repo && typeof repo.stargazers_count === 'number') {
       const stars = repo.stargazers_count;
-      const forks = repo.forks_count || 552;
+      const forks = repo.forks_count || 576;
       const shortStars = stars >= 1000 ? (stars / 1000).toFixed(1) + 'K' : String(stars);
       document.getElementById('navStarCount').textContent = shortStars;
       document.getElementById('mobileGhLink').textContent = 'GitHub (' + shortStars + ')';
       slides[0] = '* ' + stars.toLocaleString('en-US');
       slides[1] = forks.toLocaleString('en-US') + ' FORKS';
+      if (idx === 0 || idx === 1) renderSlide(idx, false);
     }
     if (rel && rel.tag_name) {
       const tag = rel.tag_name;
       document.getElementById('navDownloadBtn').textContent = 'Download ' + tag;
       document.getElementById('finalDlText').textContent = 'Download WinRust.exe (' + tag + ')';
       slides[2] = tag.toUpperCase();
+      if (idx === 2) renderSlide(idx, false);
     }
   }).catch(() => {});
 })();
@@ -543,7 +539,7 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     if (delayMs) el.style.setProperty('--rev-delay', delayMs + 'ms');
   }
 
-  // Components section: heading blur-lift, alternating wide rows, utility pill wave
+  // Components section: heading blur-lift, alternating wide rows, native suite grid
   tag(document.querySelector('#platform .sec-title'), 'fade-blur', 0);
   tag(document.querySelector('#platform .sec-sub'), 'up', 80);
   document.querySelectorAll('#wideRows .wide-row').forEach((row) => {
@@ -589,10 +585,11 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
   targets.forEach(el => io.observe(el));
 })();
 
-// Paper Design MeshGradient (@paper-design/shaders@0.0.84 via jsDelivr, with exact Paper GLSL WebGL2 fallback)
+// Paper Design MeshGradient (@paper-design/shaders@0.0.84 via jsDelivr, pauses off-screen)
 (function initPaperMeshGradient() {
   const mount = document.getElementById('heroMeshMount');
   if (!mount) return;
+  const heroBand = mount.closest('.hero-band') || mount;
 
   const PARAMS = {
     colors: ['#0b0e18', '#1b4fd8', '#d94e1f', '#3b2a8f'],
@@ -606,6 +603,22 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
   };
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const effectiveSpeed = reducedMotion ? 0 : PARAMS.speed;
+
+  let isHeroVisible = true;
+  let onActiveChange = null;
+
+  function syncActive() {
+    if (onActiveChange) onActiveChange(isHeroVisible && !document.hidden && effectiveSpeed > 0);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      isHeroVisible = entries.some(e => e.isIntersecting);
+      syncActive();
+    }, { threshold: 0.01 });
+    io.observe(heroBand);
+  }
+  document.addEventListener('visibilitychange', syncActive);
 
   // Fallback: exact verbatim Paper Design MeshGradient WebGL2 shader (Apache-2.0)
   function mountPaperFallback() {
@@ -765,7 +778,8 @@ void main() {
     const uRes = gl.getUniformLocation(prog, 'u_resolution');
     const uTime = gl.getUniformLocation(prog, 'u_time');
     let rafId = null;
-    const startTs = performance.now();
+    let simTime = 0;
+    let lastNow = 0;
 
     function draw(now) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -775,16 +789,31 @@ void main() {
         canvas.width = w; canvas.height = h;
         gl.viewport(0, 0, w, h);
       }
+      if (lastNow) simTime += (now - lastNow) * 0.001 * effectiveSpeed;
+      lastNow = now;
       gl.uniform2f(uRes, w, h);
-      gl.uniform1f(uTime, ((now - startTs) * 0.001) * effectiveSpeed);
+      gl.uniform1f(uTime, simTime);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      if (effectiveSpeed > 0 && !document.hidden) rafId = requestAnimationFrame(draw);
+      if (isHeroVisible && !document.hidden && effectiveSpeed > 0) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = null;
+      }
     }
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) cancelAnimationFrame(rafId);
-      else if (effectiveSpeed > 0) { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(draw); }
-    });
-    draw(startTs);
+
+    onActiveChange = active => {
+      if (active) {
+        if (!rafId) {
+          lastNow = 0;
+          rafId = requestAnimationFrame(draw);
+        }
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    draw(performance.now());
   }
 
   // Primary: load official @paper-design/shaders@0.0.84 from jsDelivr
@@ -792,7 +821,7 @@ void main() {
     .then(mod => {
       const { ShaderMount, meshGradientFragmentShader, getShaderColorFromString, ShaderFitOptions } = mod;
       const colors = PARAMS.colors.map(c => getShaderColorFromString(c));
-      new ShaderMount(
+      const instance = new ShaderMount(
         mount,
         meshGradientFragmentShader,
         {
@@ -815,6 +844,12 @@ void main() {
         undefined,
         effectiveSpeed
       );
+      onActiveChange = active => {
+        if (typeof instance.setSpeed === 'function') {
+          instance.setSpeed(active ? effectiveSpeed : 0);
+        }
+      };
+      syncActive();
     })
     .catch(() => {
       mountPaperFallback();
