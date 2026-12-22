@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinRust | Your Windows, minus the bloat.</title>
+<meta name="description" content="The Windows taskbar, File Explorer, NTFS search, and Task Manager rebuilt in native Rust. 46 MB shell memory, 45 ms search, native Win32.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WinRust | Your Windows, minus the bloat.">
+<meta property="og:description" content="Native Win32 desktop shell replacement in Rust. 46 MB shell RAM, 45 ms NTFS search, zero Electron, one installer.">
+<meta property="og:image" content="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/taskbar.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="nav-left">
+      <a class="logo" href="#top">
+        <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wr_nav_tile" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#282B35"/><stop offset="100%" stop-color="#15171D"/></linearGradient>
+            <linearGradient id="wr_nav_rim" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="55%" stop-color="#494d59" stop-opacity="0.36"/><stop offset="100%" stop-color="#282B35" stop-opacity="0.22"/></linearGradient>
+            <linearGradient id="wr_nav_win" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A84FF"/><stop offset="100%" stop-color="#0078D4"/></linearGradient>
+            <linearGradient id="wr_nav_rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA5B25"/><stop offset="100%" stop-color="#B7410E"/></linearGradient>
+            <clipPath id="wr_nav_right"><rect x="1.5" y="-60" width="58.5" height="120"/></clipPath>
+            <mask id="wr_nav_holes">
+              <rect x="-60" y="-60" width="120" height="120" fill="white"/>
+              <circle cx="0" cy="-40" r="3.2" fill="black"/>
+              <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(72)"/>
+              <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(144)"/>
+              <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(216)"/>
+              <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(288)"/>
+            </mask>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#wr_nav_tile)" stroke="url(#wr_nav_rim)" stroke-width="1.4"/>
+          <path d="M16 3.2h32" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.1" stroke-linecap="round"/>
+          <rect x="11" y="11" width="19.5" height="19.5" rx="3" fill="url(#wr_nav_win)"/>
+          <rect x="11" y="33.5" width="19.5" height="19.5" rx="3" fill="url(#wr_nav_win)"/>
+          <g transform="translate(32,32) scale(0.42)" clip-path="url(#wr_nav_right)">
+            <path fill="url(#wr_nav_rust)" stroke="url(#wr_nav_rust)" stroke-width="1.2" stroke-linejoin="round" d="M -9,-15 H 4 C 12,-15 12,-7 4,-7 H -9 Z M -40,22 H 0 V 11 H -9 V 3 H 1 C 12,3 6,22 15,22 H 40 V 3 H 34 V 5 C 34,13 25,12 24,7 C 23,2 19,-2 18,-2 C 33,-10 24,-26 12,-26 H -35 V -15 H -25 V 11 H -40 Z"/>
+            <g mask="url(#wr_nav_holes)">
+              <circle r="43" fill="none" stroke="url(#wr_nav_rust)" stroke-width="9.5"/>
+              <g fill="url(#wr_nav_rust)" stroke="url(#wr_nav_rust)" stroke-width="2.5" stroke-linejoin="round">
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-78.75)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-67.5)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-56.25)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-45)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-33.75)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-22.5)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-11.25)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(0)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(11.25)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(22.5)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(33.75)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(45)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(56.25)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(67.5)"/>
+                <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(78.75)"/>
+              </g>
+              <g fill="url(#wr_nav_rust)" stroke="url(#wr_nav_rust)" stroke-width="5" stroke-linejoin="round">
+                <polygon points="-7,-42 0,-35 7,-42" transform="rotate(72)"/>
+                <polygon points="-7,-42 0,-35 7,-42" transform="rotate(144)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span>WinRust</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#platform">Components</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#opensource">Open Source</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a class="gh-link hide-sm mono tnum" href="https://github.com/HuhDept/WinRust" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.95c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span id="navStarCount">7.7K</span>
+      </a>
+      <a class="btn-dark hide-sm" href="https://discord.gg/5H4r7kBsxP" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn-primary-sm" id="navDownloadBtn" href="https://github.com/HuhDept/WinRust/releases/latest" target="_blank" rel="noopener noreferrer">Download v0.8.7</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#platform">Components</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#opensource">Open Source</a>
+    <a href="https://github.com/HuhDept/WinRust" target="_blank" rel="noopener noreferrer" id="mobileGhLink">GitHub (7.7K)</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO + RISING GLASS HALO SHOWCASE -->
+  <section class="hero-band" id="top">
+    <div class="hero-mesh-mount" id="heroMeshMount" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>
+          Your Windows
+          <span class="line-two"><span class="rust-word">minus</span> the <span class="win-word">bloat</span></span>
+        </h1>
+        <p class="hero-sub">
+          The taskbar, File Explorer, NTFS search, and Task Manager rebuilt directly on Win32 in Rust. 46 MB of shell memory, zero Electron, one installer.
+        </p>
+        <div class="hero-cta">
+          <a class="shiny-cta" href="https://github.com/HuhDept/WinRust/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span>
+              <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download WinRust.exe
+            </span>
+          </a>
+          <button class="btn-dark btn-dark-lg" type="button" id="openTryBtn">Try it</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="studio">
+        <div class="stage-frame">
+          <div class="stage-viewport">
+            <img id="shotImg" src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/taskbar.webp" alt="WinRust desktop taskbar screenshot">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDE FEATURE ROWS + UTILITY STRIP -->
+  <section class="section-surface" id="platform">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Use one component or the whole shell</h2>
+          <p class="sec-sub">Every app is a standalone native Win32 Rust binary. Pick what you want in the installer and roll back cleanly anytime.</p>
+        </div>
+      </div>
+
+      <div class="wide-rows" id="wideRows">
+        <!-- Row 1: Taskbar & Shell -->
+        <article class="wide-row">
+          <div class="wide-media">
+            <div class="wide-frame">
+              <img src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/taskbar.webp" alt="WinRust taskbar and quick settings">
+            </div>
+          </div>
+          <div class="wide-copy">
+            <div class="wide-copy-head">
+              <svg width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="a1_wr_topbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#333641"/><stop offset="100%" stop-color="#1e212b"/></linearGradient>
+                  <linearGradient id="a2_wr_topbar" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#6bcac2"/><stop offset="55%" stop-color="#2BB3A8"/><stop offset="100%" stop-color="#1f8179"/></linearGradient>
+                </defs>
+                <rect x="6" y="19" width="52" height="26" rx="9" fill="url(#a1_wr_topbar)" stroke="#494d59" stroke-width="1.2"/>
+                <rect x="11" y="25" width="12" height="14" rx="4" fill="url(#a2_wr_topbar)"/>
+                <rect x="26.5" y="26.5" width="11" height="11" rx="3.2" fill="#373c4b" stroke="#494d59" stroke-width="1"/>
+                <rect x="29.5" y="40" width="5" height="2" rx="1" fill="#2BB3A8"/>
+                <rect x="40.5" y="26.5" width="11" height="11" rx="3.2" fill="#23474d" stroke="#494d59" stroke-width="0.9"/>
+              </svg>
+              <span class="wide-copy-name">Taskbar &amp; Shell</span>
+            </div>
+            <h3>A taskbar that stays out of your way</h3>
+            <p>Dock on top, bottom, left, or right with native Win32 rendering, virtual desktops, quick settings, and full multi-monitor tray support.</p>
+            <div class="wide-metric">
+              <strong class="tnum">7.7 MB</strong>
+              <span>idle RAM vs stock explorer shell</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2: File Explorer -->
+        <article class="wide-row reverse">
+          <div class="wide-media">
+            <div class="wide-frame">
+              <img src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/explorer.webp" alt="WinRust File Explorer">
+            </div>
+          </div>
+          <div class="wide-copy">
+            <div class="wide-copy-head">
+              <svg width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="a1_wr_exp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6A832"/><stop offset="100%" stop-color="#a67924"/></linearGradient>
+                  <linearGradient id="a2_wr_exp" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#eec270"/><stop offset="55%" stop-color="#E6A832"/><stop offset="100%" stop-color="#a67924"/></linearGradient>
+                  <linearGradient id="a3_wr_exp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#333641"/><stop offset="100%" stop-color="#1e212b"/></linearGradient>
+                </defs>
+                <path d="M7 17.5A5.5 5.5 0 0 1 12.5 12h12.2a5 5 0 0 1 3.7 1.6l3.1 3.4H51.5A5.5 5.5 0 0 1 57 22.5v25A6.5 6.5 0 0 1 50.5 54h-37A6.5 6.5 0 0 1 7 47.5v-30Z" fill="url(#a1_wr_exp)"/>
+                <rect x="13" y="19.5" width="38" height="16" rx="3.5" fill="url(#a3_wr_exp)" stroke="#494d59" stroke-width="0.9"/>
+                <path d="M7 27.5A4.5 4.5 0 0 1 11.5 23h14.8a4 4 0 0 1 2.8 1.2l2.1 2.1a4 4 0 0 0 2.8 1.2h18.5A4.5 4.5 0 0 1 57 32v15.5A6.5 6.5 0 0 1 50.5 54h-37A6.5 6.5 0 0 1 7 47.5v-20Z" fill="url(#a2_wr_exp)"/>
+                <rect x="14" y="45.5" width="16" height="2.6" rx="1.3" fill="#101622" opacity="0.42"/>
+              </svg>
+              <span class="wide-copy-name">File Explorer</span>
+            </div>
+            <h3>Open folders and pack archives without waiting</h3>
+            <p>Tabbed browsing with WSL, OneDrive, and network shares built in, plus multi-core ZIP and 7z compression that finishes 64x faster than stock Windows.</p>
+            <div class="wide-metric">
+              <strong class="tnum">60 ms</strong>
+              <span>to open a fresh folder window</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3: Instant Search -->
+        <article class="wide-row">
+          <div class="wide-media">
+            <div class="wide-frame">
+              <div class="sim-search-canvas">
+                <div class="sim-search-win">
+                  <div class="sim-search-input-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ea8ba" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input class="sim-search-input" id="wideSearchInput" value="cargo" aria-label="Try Instant Search">
+                    <span class="sim-search-ms mono tnum" id="wideSearchMs">45 ms</span>
+                  </div>
+                  <div class="sim-search-results" id="wideSearchResults"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wide-copy">
+            <div class="wide-copy-head">
+              <svg width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="a1_wr_search" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#333641"/><stop offset="100%" stop-color="#1e212b"/></linearGradient>
+                  <linearGradient id="a2u_wr_search" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="54" y2="54"><stop offset="0%" stop-color="#76a8f9"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#2a5eb1"/></linearGradient>
+                </defs>
+                <path d="M36.5 36.5L53 53" stroke="url(#a2u_wr_search)" stroke-width="7.2" stroke-linecap="round"/>
+                <circle cx="27" cy="27" r="16.5" fill="url(#a1_wr_search)" stroke="url(#a2u_wr_search)" stroke-width="5.2"/>
+                <path d="M18.5 21.5a10 10 0 0 1 11-5" fill="none" stroke="#EEF2F8" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="wide-copy-name">Instant Search</span>
+            </div>
+            <h3>Find anything on C: before you finish typing</h3>
+            <p>Reads the NTFS MFT index directly so every file, app, inline calculation, and Win+R command surfaces in milliseconds.</p>
+            <div class="wide-metric">
+              <strong class="tnum">185x</strong>
+              <span>faster than stock Windows search</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4x2 Hairline Native Suite Grid -->
+      <div class="util-strip" id="utilStrip">
+        <h3 class="util-strip-title">Also included in the native suite</h3>
+        <div class="suite-grid">
+          <div class="suite-cell">
+            <div class="suite-cell-name">Task Manager</div>
+            <p class="suite-cell-desc">Boot timings, DPC latency checks, and Game or Work profiles.</p>
+          </div>
+          <div class="suite-cell">
+            <div class="suite-cell-name">Settings</div>
+            <p class="suite-cell-desc">Native control panel for themes, bar docking, and hotkeys.</p>
+          </div>
+          <div class="suite-cell">
+            <div class="suite-cell-name">Notepad</div>
+            <p class="suite-cell-desc">Instant-opening text editor with zero UWP startup lag.</p>
+          </div>
+          <div class="suite-cell">
+            <div class="suite-cell-name">Calculator</div>
+            <p class="suite-cell-desc">Lightweight Win32 calculator with scientific and programmer modes.</p>
+          </div>
+          <div class="suite-cell">
+            <div class="suite-cell-name">Regedit</div>
+            <p class="suite-cell-desc">Fast Registry Editor with instant key search and bookmarks.</p>
+          </div>
+          <div class="suite-cell">
+            <div class="suite-cell-name">Disk Management</div>
+            <p class="suite-cell-desc">Native partition and volume overview without the MMC wait.</p>
+          </div>
+          <div class="suite-cell">
+            <div class="suite-cell-name">PhotoView</div>
+            <p class="suite-cell-desc">Hardware-accelerated viewer for WebP, PNG, and RAW files.</p>
+          </div>
+          <div class="suite-cell summary">
+            <div class="suite-cell-name">All native Win32</div>
+            <p class="suite-cell-desc">Pick individual apps in one installer and roll back anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARKS -->
+  <section class="bench-section" id="benchmarks">
+    <div class="wrap">
+      <div class="bench-top">
+        <div>
+          <h2 class="sec-title">Measured against stock Windows</h2>
+          <p class="sec-sub">
+            Same machine, same NTFS volume, side-by-side against default Windows 11 binaries.
+          </p>
+        </div>
+      </div>
+
+      <div class="race-stage" id="raceStage">
+        <div class="race-main">
+          <div class="race-summary">
+            <div class="race-mult tnum" id="raceMult">185<span>x</span></div>
+            <div class="race-label" id="raceLabel">faster full C: drive search</div>
+            <div class="race-sub" id="raceSub">Direct NTFS MFT index vs Windows dir /s on the same NVMe drive.</div>
+            <button type="button" class="race-replay" id="raceReplayBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Replay race</span>
+            </button>
+          </div>
+
+          <div class="race-tracks">
+            <div class="race-lane">
+              <div class="race-lane-head">
+                <span class="race-name">WinRust <span class="race-done mono" id="raceDoneBadge">Done</span></span>
+                <span class="race-clock mono tnum" id="raceRustVal">45 ms</span>
+              </div>
+              <div class="race-bar-bg">
+                <div class="race-bar-fill rust" id="raceRustBar"></div>
+              </div>
+            </div>
+
+            <div class="race-lane">
+              <div class="race-lane-head">
+                <span class="race-name muted">Stock Windows 11</span>
+                <span class="race-clock muted mono tnum" id="raceStockVal">8,340 ms</span>
+              </div>
+              <div class="race-bar-bg">
+                <div class="race-bar-fill stock" id="raceStockBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-rail" role="tablist" aria-label="Benchmark workloads">
+          <button type="button" class="bench-rail-item active" role="tab" aria-selected="true" data-bench="search">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">185x</span><span class="bench-rail-val mono tnum">45 ms</span></span>
+            <span class="bench-rail-name">Search C: drive</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="zip">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">64x</span><span class="bench-rail-val mono tnum">0.75 s</span></span>
+            <span class="bench-rail-name">ZIP 5,000 files</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="memory">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">8x</span><span class="bench-rail-val mono tnum">46 MB</span></span>
+            <span class="bench-rail-name">Shell memory</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="folder">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">7x</span><span class="bench-rail-val mono tnum">60 ms</span></span>
+            <span class="bench-rail-name">Open folder</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="copy">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">7x</span><span class="bench-rail-val mono tnum">2.3 s</span></span>
+            <span class="bench-rail-name">Copy 5,000 files</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section class="oss-section" id="opensource">
+    <div class="wrap">
+      <h2 class="sec-title">Open source from day one</h2>
+      <p class="sec-sub">
+        WinRust is built in the open under MIT OR Apache-2.0. Inspect every Win32 call, build from source with Rust 1.88+, and verify every release before running it.
+      </p>
+
+      <div class="gh-board-card">
+        <div class="gh-grid-scroll">
+          <div class="gh-grid" id="ghBoardGrid" role="button" tabindex="0" aria-label="GitHub contribution scoreboard showing WinRust stars, forks, and latest release. Click to flip." title="Click to flip"></div>
+        </div>
+        <div class="gh-board-foot mono">
+          <span class="gh-legend" aria-hidden="true">
+            Less
+            <i style="background:#161b22;"></i>
+            <i style="background:#0e4429;"></i>
+            <i style="background:#006d32;"></i>
+            <i style="background:#26a641;"></i>
+            <i style="background:#39d353;"></i>
+            More
+          </span>
+        </div>
+      </div>
+
+      <div class="oss-spec-bar">
+        <div class="oss-spec-item">
+          <span class="oss-spec-label mono">License</span>
+          <span class="oss-spec-val">MIT / Apache-2.0</span>
+        </div>
+        <div class="oss-spec-item">
+          <span class="oss-spec-label mono">Checksums</span>
+          <span class="oss-spec-val mono">SHA256 via manifest.txt</span>
+        </div>
+        <div class="oss-spec-item">
+          <span class="oss-spec-label mono">Updater</span>
+          <span class="oss-spec-val">Ed25519 signed</span>
+        </div>
+        <div class="oss-spec-item">
+          <span class="oss-spec-label mono">Official Builds</span>
+          <a class="oss-spec-val mono" href="https://github.com/HuhDept/WinRust/releases" target="_blank" rel="noopener noreferrer">HuhDept/WinRust</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="wrap">
+      <h2 class="sec-title">Reclaim your Windows desktop</h2>
+      <p class="sec-sub">
+        One native installer. Replace the parts of Windows that slow you down, with clean uninstall and full rollback anytime.
+      </p>
+      <div class="hero-cta">
+        <a class="shiny-cta" href="https://github.com/HuhDept/WinRust/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span>
+            <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <em id="finalDlText" style="font-style:normal;">Download WinRust.exe (v0.8.7)</em>
+          </span>
+        </a>
+        <a class="btn-dark btn-dark-lg" href="https://github.com/HuhDept/WinRust" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top">
+          <svg width="26" height="26" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="wr_foot_tile" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#282B35"/><stop offset="100%" stop-color="#15171D"/></linearGradient>
+              <linearGradient id="wr_foot_rim" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="55%" stop-color="#494d59" stop-opacity="0.36"/><stop offset="100%" stop-color="#282B35" stop-opacity="0.22"/></linearGradient>
+              <linearGradient id="wr_foot_win" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A84FF"/><stop offset="100%" stop-color="#0078D4"/></linearGradient>
+              <linearGradient id="wr_foot_rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA5B25"/><stop offset="100%" stop-color="#B7410E"/></linearGradient>
+              <clipPath id="wr_foot_right"><rect x="1.5" y="-60" width="58.5" height="120"/></clipPath>
+              <mask id="wr_foot_holes">
+                <rect x="-60" y="-60" width="120" height="120" fill="white"/>
+                <circle cx="0" cy="-40" r="3.2" fill="black"/>
+                <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(72)"/>
+                <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(144)"/>
+                <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(216)"/>
+                <circle cx="0" cy="-40" r="3.2" fill="black" transform="rotate(288)"/>
+              </mask>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#wr_foot_tile)" stroke="url(#wr_foot_rim)" stroke-width="1.4"/>
+            <path d="M16 3.2h32" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.1" stroke-linecap="round"/>
+            <rect x="11" y="11" width="19.5" height="19.5" rx="3" fill="url(#wr_foot_win)"/>
+            <rect x="11" y="33.5" width="19.5" height="19.5" rx="3" fill="url(#wr_foot_win)"/>
+            <g transform="translate(32,32) scale(0.42)" clip-path="url(#wr_foot_right)">
+              <path fill="url(#wr_foot_rust)" stroke="url(#wr_foot_rust)" stroke-width="1.2" stroke-linejoin="round" d="M -9,-15 H 4 C 12,-15 12,-7 4,-7 H -9 Z M -40,22 H 0 V 11 H -9 V 3 H 1 C 12,3 6,22 15,22 H 40 V 3 H 34 V 5 C 34,13 25,12 24,7 C 23,2 19,-2 18,-2 C 33,-10 24,-26 12,-26 H -35 V -15 H -25 V 11 H -40 Z"/>
+              <g mask="url(#wr_foot_holes)">
+                <circle r="43" fill="none" stroke="url(#wr_foot_rust)" stroke-width="9.5"/>
+                <g fill="url(#wr_foot_rust)" stroke="url(#wr_foot_rust)" stroke-width="2.5" stroke-linejoin="round">
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-78.75)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-67.5)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-56.25)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-45)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-33.75)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-22.5)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(-11.25)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(0)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(11.25)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(22.5)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(33.75)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(45)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(56.25)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(67.5)"/>
+                  <polygon points="46,3.2 52,0 46,-3.2" transform="rotate(78.75)"/>
+                </g>
+                <g fill="url(#wr_foot_rust)" stroke="url(#wr_foot_rust)" stroke-width="5" stroke-linejoin="round">
+                  <polygon points="-7,-42 0,-35 7,-42" transform="rotate(72)"/>
+                  <polygon points="-7,-42 0,-35 7,-42" transform="rotate(144)"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <span>WinRust</span>
+        </a>
+        <p style="margin-top:12px;font-size:13.5px;color:var(--text-muted);max-width:30ch;">
+          Native Windows 10 &amp; 11 shell replacement in Rust. Zero .NET, zero Electron.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Core Shell</h4>
+        <ul>
+          <li><a href="#platform">topbar + reshell</a></li>
+          <li><a href="#platform">rust-explorer</a></li>
+          <li><a href="#platform">rust-search</a></li>
+          <li><a href="#platform">rtaskmgr-win32</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#studio">Screenshots</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="https://github.com/HuhDept/WinRust/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://github.com/HuhDept/WinRust" target="_blank" rel="noopener noreferrer">Source Code</a></li>
+          <li><a href="https://discord.gg/5H4r7kBsxP" target="_blank" rel="noopener noreferrer">Discord (EN / RU)</a></li>
+          <li><a href="https://github.com/HuhDept/WinRust/issues/new" target="_blank" rel="noopener noreferrer">Report a Bug</a></li>
+          <li><a href="https://github.com/HuhDept/WinRust/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom mono">
+      <span>HuhDept/WinRust / Dual-licensed MIT OR Apache-2.0</span>
+      <span>Windows 10 &amp; 11 x64 / 12 Interface Languages</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="tryModal" role="dialog" aria-modal="true" aria-labelledby="tryModalTitle">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3 id="tryModalTitle">Try WinRust</h3>
+      <button class="modal-close" type="button" id="closeTryBtn" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal-desc">
+      Download the official Windows installer from GitHub Releases, or install the default suite and rust-explorer directly from PowerShell.
+    </p>
+    <div class="modal-cmd mono">
+      <code>plugin-launcher install all rust-explorer --yes</code>
+      <button class="btn-dark" type="button" id="copyTryCmdBtn" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+    </div>
+    <div class="modal-actions">
+      <a class="shiny-cta" style="padding:0.65rem 1.35rem;font-size:0.9rem;" href="https://github.com/HuhDept/WinRust/releases/latest" target="_blank" rel="noopener noreferrer">
+        <span>
+          <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download WinRust.exe
+        </span>
+      </a>
+      <a class="btn-dark" style="height:40px;padding:0 16px;" href="#benchmarks" id="tryToBenchLink">See benchmarks</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
