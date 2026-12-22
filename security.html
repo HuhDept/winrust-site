@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Policy | WinRust</title>
+<meta name="description" content="How to report security vulnerabilities in WinRust, supported versions, response timelines, and binary verification.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="siteHeader"></header>
+<main id="main">
+  <section class="page-hero page-hero--legal">
+    <div class="wrap">
+      <h1>Security Policy</h1>
+      <p class="sec-sub">
+        How to responsibly disclose security issues in WinRust, which versions receive patches, and how to verify official binaries before running them.
+      </p>
+      <div class="page-hero-actions">
+        <a class="btn-primary-sm" href="https://github.com/HuhDept/WinRust/security/advisories/new" target="_blank" rel="noopener noreferrer">Report a vulnerability</a>
+        <a class="btn-dark" href="docs.html#verify">Verify SHA256 checksums</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub-section">
+    <div class="wrap docs-layout">
+      <aside class="docs-toc" aria-label="Security policy sections">
+        <div class="docs-toc-title mono">On this page</div>
+        <a href="#supported">Supported versions</a>
+        <a href="#reporting">Reporting a vulnerability</a>
+        <a href="#include">What to include</a>
+        <a href="#timeline">Response timeline</a>
+        <a href="#verification">Binary verification</a>
+      </aside>
+
+      <div class="docs-content">
+        <article class="doc-block" id="supported">
+          <h2>Supported versions</h2>
+          <p>
+            Security fixes are provided for the <strong>latest published release</strong> of WinRust. Older releases are unsupported, so please update to the latest release before reporting an issue.
+          </p>
+        </article>
+
+        <article class="doc-block" id="reporting">
+          <h2>Reporting a vulnerability</h2>
+          <p>
+            Please report security vulnerabilities privately using GitHub's <a href="https://github.com/HuhDept/WinRust/security/advisories/new" target="_blank" rel="noopener noreferrer">Report a vulnerability</a> advisory form.
+          </p>
+          <p>
+            <strong>Do not</strong> disclose unpatched vulnerabilities in public GitHub Issues, Discussions, pull requests, or Discord channels. If GitHub's advisory page is unavailable, message <strong>@Lemxy</strong> privately on <a href="https://discord.gg/5H4r7kBsxP" target="_blank" rel="noopener noreferrer">Discord</a>.
+          </p>
+        </article>
+
+        <article class="doc-block" id="include">
+          <h2>What to include</h2>
+          <ul class="policy-list">
+            <li>The affected WinRust version or commit hash and your Windows version.</li>
+            <li>The security impact and conditions required to reproduce it.</li>
+            <li>Clear reproduction steps or a minimal proof of concept.</li>
+            <li>Relevant logs or screenshots with personal data and secrets removed.</li>
+          </ul>
+        </article>
+
+        <article class="doc-block" id="timeline">
+          <h2>Response timeline &amp; scope</h2>
+          <p>
+            We aim to acknowledge security reports within <strong>7 days</strong> and provide an initial assessment within <strong>14 days</strong>. Please allow time for investigation and a fix before making any report public; we will coordinate disclosure directly with the reporter.
+          </p>
+          <p>
+            There is currently no bug bounty program. Please avoid accessing data that is not yours, disrupting services, or testing against other people's systems.
+          </p>
+        </article>
+
+        <article class="doc-block" id="verification">
+          <h2>Binary verification &amp; SmartScreen</h2>
+          <p>
+            Every official release ships with <code>manifest.txt</code> (SHA256 checksums) and <code>manifest.sig</code> (Ed25519 signature checked by the auto-updater). Because <code>WinRust.exe</code> is not currently EV code-signed, Windows SmartScreen will show a warning on first run.
+          </p>
+          <p>
+            Always verify the downloaded installer against the official release manifest before running as administrator. Full PowerShell verification commands are on the <a href="docs.html#verify">Install &amp; Docs</a> page.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="siteFooter"></footer>
+<script src="layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

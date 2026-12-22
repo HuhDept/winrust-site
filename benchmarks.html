@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benchmarks | WinRust</title>
+<meta name="description" content="Side-by-side WinRust vs stock Windows 11 benchmarks for NTFS search, 5,000-file ZIP compression, desktop shell RAM, cold folder opens, and SSD copy.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="siteHeader"></header>
+
+<main id="main">
+  <section class="page-hero page-hero--benchmarks">
+    <div class="wrap">
+      <h1>Measured against stock Windows 11</h1>
+      <p class="sec-sub">
+        Same machine, same NVMe NTFS volume, tested side-by-side against default Windows 11 binaries with no synthetic throttling.
+      </p>
+    </div>
+  </section>
+
+  <section class="bench-section" id="benchmarks">
+    <div class="wrap">
+      <div class="race-stage" id="raceStage" style="margin-top:0;">
+        <div class="race-main">
+          <div class="race-summary">
+            <div class="race-mult tnum" id="raceMult">185<span>x</span></div>
+            <div class="race-label" id="raceLabel">faster full C: drive search</div>
+            <div class="race-sub" id="raceSub">Direct NTFS MFT index vs Windows dir /s on the same NVMe drive.</div>
+            <button type="button" class="race-replay" id="raceReplayBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Replay race</span>
+            </button>
+          </div>
+
+          <div class="race-tracks">
+            <div class="race-lane">
+              <div class="race-lane-head">
+                <span class="race-name">WinRust <span class="race-done mono" id="raceDoneBadge">Done</span></span>
+                <span class="race-clock mono tnum" id="raceRustVal">45 ms</span>
+              </div>
+              <div class="race-bar-bg">
+                <div class="race-bar-fill rust" id="raceRustBar"></div>
+              </div>
+            </div>
+
+            <div class="race-lane">
+              <div class="race-lane-head">
+                <span class="race-name muted">Stock Windows 11</span>
+                <span class="race-clock muted mono tnum" id="raceStockVal">8,340 ms</span>
+              </div>
+              <div class="race-bar-bg">
+                <div class="race-bar-fill stock" id="raceStockBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-rail" role="tablist" aria-label="Benchmark workloads">
+          <button type="button" class="bench-rail-item active" role="tab" aria-selected="true" data-bench="search">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">185x</span><span class="bench-rail-val mono tnum">45 ms</span></span>
+            <span class="bench-rail-name">Search C: drive</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="zip">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">64x</span><span class="bench-rail-val mono tnum">0.75 s</span></span>
+            <span class="bench-rail-name">ZIP 5,000 files</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="memory">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">8x</span><span class="bench-rail-val mono tnum">46 MB</span></span>
+            <span class="bench-rail-name">Shell memory</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="folder">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">7x</span><span class="bench-rail-val mono tnum">60 ms</span></span>
+            <span class="bench-rail-name">Open folder</span>
+          </button>
+          <button type="button" class="bench-rail-item" role="tab" aria-selected="false" data-bench="copy">
+            <span class="bench-rail-prog" aria-hidden="true"></span>
+            <span class="bench-rail-top"><span class="bench-rail-mult tnum">7x</span><span class="bench-rail-val mono tnum">2.3 s</span></span>
+            <span class="bench-rail-name">Copy 5,000 files</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub-section sub-section--table">
+    <div class="wrap">
+      <h2 class="sec-title" style="font-size:clamp(22px,2.8vw,30px);">Side-by-side numbers</h2>
+      <p class="sec-sub">All timing runs use median values across repeated runs on the same NVMe drive.</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>WinRust</th>
+              <th>Stock Windows 11</th>
+              <th>Speedup / Savings</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody class="tnum">
+            <tr>
+              <td>Full C: drive search</td>
+              <td class="val-rust mono">45 ms</td>
+              <td class="val-muted mono">8,340 ms</td>
+              <td class="mono">185x faster</td>
+              <td class="val-muted">Direct NTFS MFT index vs Windows dir /s</td>
+            </tr>
+            <tr>
+              <td>ZIP 5,000 small files</td>
+              <td class="val-rust mono">0.75 s</td>
+              <td class="val-muted mono">48.4 s</td>
+              <td class="mono">64x faster</td>
+              <td class="val-muted">Multi-core built-in archive engine vs Explorer ZIP</td>
+            </tr>
+            <tr>
+              <td>Full desktop shell RAM</td>
+              <td class="val-rust mono">46 MB</td>
+              <td class="val-muted mono">366 MB</td>
+              <td class="mono">8x lighter</td>
+              <td class="val-muted">topbar + rust-explorer + rs-shell + reshell vs explorer.exe</td>
+            </tr>
+            <tr>
+              <td>Cold folder window open</td>
+              <td class="val-rust mono">60 ms</td>
+              <td class="val-muted mono">420 ms</td>
+              <td class="mono">7x faster</td>
+              <td class="val-muted">Median across 5 cold window launches</td>
+            </tr>
+            <tr>
+              <td>Copy 5,000 small files</td>
+              <td class="val-rust mono">2.3 s</td>
+              <td class="val-muted mono">16.3 s</td>
+              <td class="mono">7x faster</td>
+              <td class="val-muted">~160 MB small-file payload on NVMe SSD</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+<script src="layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

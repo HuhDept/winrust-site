@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | WinRust</title>
+<meta name="description" content="WinRust privacy policy: zero telemetry, zero analytics, no cookies, and local-only desktop execution.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="siteHeader"></header>
+<main id="main">
+  <section class="page-hero page-hero--legal">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="sec-sub">
+        WinRust collects zero telemetry, zero analytics, and zero personal data. Everything runs locally on your machine.
+      </p>
+      <p class="releases-total mono">Effective December 2026 &middot; Applies to WinRust software and winrust.dev</p>
+    </div>
+  </section>
+
+  <section class="sub-section">
+    <div class="wrap docs-layout">
+      <aside class="docs-toc" aria-label="Privacy policy sections">
+        <div class="docs-toc-title mono">On this page</div>
+        <a href="#summary">The short version</a>
+        <a href="#desktop-app">WinRust desktop app</a>
+        <a href="#website">This website</a>
+        <a href="#third-party">Third-party services</a>
+        <a href="#contact">Questions &amp; contact</a>
+      </aside>
+
+      <div class="docs-content">
+        <article class="doc-block" id="summary">
+          <h2>The short version</h2>
+          <p>
+            We built WinRust to remove bloat and background noise from Windows, not add our own. Neither the desktop shell nor this website tracks you, profiles your usage, or sells data to anyone.
+          </p>
+        </article>
+
+        <article class="doc-block" id="desktop-app">
+          <h2>WinRust desktop app</h2>
+          <p>
+            All WinRust components (topbar, rust-explorer, rust-search, rtaskmgr-win32, Settings, and bundled utilities) execute strictly offline on your local Windows machine. Settings and language choices are stored locally under <code>%ProgramData%\WinRust</code> and <code>%ProgramData%\plugin-launcher</code>.
+          </p>
+          <p>
+            <strong>Optional automatic updates:</strong> After installation, the <code>WinRust-update</code> scheduled task checks GitHub Releases once at boot and once daily to fetch new versions and verify their Ed25519 signatures. No device identifiers, hardware IDs, or usage telemetry are sent. You can disable this task anytime in Windows Task Scheduler, or remove it completely via the uninstaller.
+          </p>
+        </article>
+
+        <article class="doc-block" id="website">
+          <h2>This website (winrust.dev)</h2>
+          <p>
+            This website sets zero tracking cookies, loads zero ad networks, and runs zero third-party analytics scripts.
+          </p>
+          <p>
+            To display current GitHub stars, release notes, download totals, and contributor credits, your browser makes direct read-only requests to the public GitHub API (<code>api.github.com</code>) and stores the public response in your browser's <code>localStorage</code> for 6 hours. That cache never leaves your device.
+          </p>
+        </article>
+
+        <article class="doc-block" id="third-party">
+          <h2>Third-party services</h2>
+          <p>
+            When you click external links to download releases on GitHub, view source code, or join our community server on Discord, those services operate under their own privacy policies. Official WinRust downloads are hosted exclusively on <a href="https://github.com/HuhDept/WinRust/releases" target="_blank" rel="noopener noreferrer">github.com/HuhDept/WinRust/releases</a>.
+          </p>
+        </article>
+
+        <article class="doc-block" id="contact">
+          <h2>Questions &amp; contact</h2>
+          <p>
+            If you have privacy questions or want to audit how WinRust handles local files and network calls, open an issue on <a href="https://github.com/HuhDept/WinRust/issues" target="_blank" rel="noopener noreferrer">GitHub</a> or reach out to the maintainers on <a href="https://discord.gg/5H4r7kBsxP" target="_blank" rel="noopener noreferrer">Discord</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="siteFooter"></footer>
+<script src="layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

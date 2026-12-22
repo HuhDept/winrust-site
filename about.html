@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | WinRust</title>
+<meta name="description" content="Why WinRust exists, how HuhDept builds a native Win32 desktop shell in Rust, and our core engineering principles.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="siteHeader"></header>
+<main id="main">
+  <section class="page-hero page-hero--about">
+    <div class="wrap">
+      <h1>Built for people who miss fast Windows</h1>
+      <p class="sec-sub">
+        WinRust is an open-source effort under HuhDept to replace the slowest parts of the Windows 10 and 11 desktop shell with small, native Win32 binaries written in Rust.
+      </p>
+      <div class="page-hero-actions">
+        <a class="btn-primary-sm" href="components.html">Explore components</a>
+        <a class="btn-dark" href="contributors.html">Meet the contributors</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub-section">
+    <div class="wrap">
+      <div class="about-story">
+        <div class="about-col">
+          <h2>Why we built it</h2>
+          <p>
+            Modern Windows hardware is faster than ever, yet opening File Explorer, searching a local drive, or clicking the taskbar still stalls behind XAML islands, WebView2 processes, and background indexing services.
+          </p>
+          <p>
+            WinRust strips that layer away. Every component talks directly to Win32, Direct2D, and DirectComposition from a compiled Rust binary. No Electron, no .NET runtime, no bundled browser engines. The full shell sits around 46 MB of RAM instead of 366 MB.
+          </p>
+        </div>
+        <div class="about-col">
+          <h2>Origin and stewardship</h2>
+          <p>
+            WinRust grew out of Oxid, originally created by <a href="https://github.com/bloodyhill" target="_blank" rel="noopener noreferrer">@bloodyhill</a>, and is actively maintained under the <a href="https://github.com/HuhDept" target="_blank" rel="noopener noreferrer">HuhDept</a> organization by founder <a href="https://github.com/Lemxy" target="_blank" rel="noopener noreferrer">@Lemxy</a> alongside maintainers <a href="https://github.com/theguy000" target="_blank" rel="noopener noreferrer">@theguy000</a>, <a href="https://github.com/ValkyrieOS" target="_blank" rel="noopener noreferrer">@ValkyrieOS</a>, <a href="https://github.com/Gh0st2222" target="_blank" rel="noopener noreferrer">@Gh0st2222</a>, and more than 70 open-source contributors worldwide.
+          </p>
+          <p>
+            Development happens completely in the open. Every Win32 call, shell hook, and installer action is auditable in the repository and dual-licensed under MIT and Apache-2.0.
+          </p>
+        </div>
+      </div>
+
+      <div class="principles-grid">
+        <article class="principle-card">
+          <h3 class="mono">01 / Win32 Native</h3>
+          <p>Compiled directly to native x64 machine code in Rust 1.88+. Instant cold starts and low memory footprint without managed runtimes.</p>
+        </article>
+        <article class="principle-card">
+          <h3 class="mono">02 / Reversible by Default</h3>
+          <p>Every registry value and shell setting is saved before anything changes. One button in the installer restores stock Windows cleanly.</p>
+        </article>
+        <article class="principle-card">
+          <h3 class="mono">03 / Zero Telemetry</h3>
+          <p>No analytics, no usage tracking, no hidden background uploads. Read our full <a href="privacy.html">Privacy Policy</a> for the exact breakdown.</p>
+        </article>
+        <article class="principle-card">
+          <h3 class="mono">04 / Verifiable Builds</h3>
+          <p>Every release publishes SHA256 checksums in manifest.txt and Ed25519-signed manifests for updates. See our <a href="security.html">Security Policy</a>.</p>
+        </article>
+      </div>
+
+      <div class="official-notice">
+        <div>
+          <h3>Official channels only</h3>
+          <p>
+            The official WinRust website is <strong>winrust.dev</strong> and official binaries are distributed exclusively through <strong>github.com/HuhDept/WinRust/releases</strong>. Domains such as winrust.com are not affiliated with HuhDept.
+          </p>
+        </div>
+        <div class="official-actions">
+          <a class="btn-dark" href="https://github.com/HuhDept/WinRust" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a class="btn-dark" href="https://discord.gg/5H4r7kBsxP" target="_blank" rel="noopener noreferrer">Discord (EN / RU)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="siteFooter"></footer>
+<script src="layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

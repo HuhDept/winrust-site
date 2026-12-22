@@ -6,7 +6,7 @@
     { name: 'winrust.toml', path: 'C:\\Users\\Ryan\\.config\\winrust\\winrust.toml' },
     { name: 'topbar.exe', path: 'C:\\Program Files\\WinRust\\topbar.exe' },
     { name: 'rust-explorer.exe', path: 'C:\\Program Files\\WinRust\\rust-explorer.exe' },
-    { name: 'manifest.txt', path: 'C:\\Users\\Ryan\\Downloads\\WinRust-v0.8.7\\manifest.txt' }
+    { name: 'manifest.txt', path: 'C:\\Users\\Ryan\\Downloads\\WinRust-v0.8.8\\manifest.txt' }
   ];
   const searchInput = document.getElementById('wideSearchInput');
   const searchList = document.getElementById('wideSearchResults');
@@ -101,7 +101,6 @@
   const replayBtn = document.getElementById('raceReplayBtn');
   const railItems = Array.from(document.querySelectorAll('.bench-rail-item'));
 
-  // Sync bottom rail labels from BENCHMARKS so there is a single source of truth
   railItems.forEach(el => {
     const b = BENCHMARKS[el.getAttribute('data-bench')];
     if (!b) return;
@@ -262,64 +261,7 @@
   }
 })();
 
-let toastTimer = null;
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
-}
-
-function copyText(txt) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(txt));
-  } else {
-    fallbackCopy(txt);
-  }
-}
-
-function fallbackCopy(txt) {
-  const ta = document.createElement('textarea');
-  ta.value = txt;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
-  ta.remove();
-}
-
-// Mobile menu
-const menuBtn = document.getElementById('menuBtn');
-const mobileNav = document.getElementById('mobileNav');
-menuBtn.addEventListener('click', () => {
-  const open = mobileNav.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  mobileNav.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded', 'false');
-}));
-
-// Try modal
-const tryModal = document.getElementById('tryModal');
-const openTryBtn = document.getElementById('openTryBtn');
-const closeTryBtn = document.getElementById('closeTryBtn');
-const copyTryCmdBtn = document.getElementById('copyTryCmdBtn');
-const tryToBenchLink = document.getElementById('tryToBenchLink');
-
-function closeTryModal() { tryModal.classList.remove('open'); }
-openTryBtn.addEventListener('click', () => { tryModal.classList.add('open'); closeTryBtn.focus(); });
-closeTryBtn.addEventListener('click', closeTryModal);
-tryToBenchLink.addEventListener('click', closeTryModal);
-tryModal.addEventListener('click', e => { if (e.target === tryModal) closeTryModal(); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && tryModal.classList.contains('open')) closeTryModal();
-});
-copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install all rust-explorer --yes'));
-
-// GitHub Contribution Scoreboard + Live Stats Refresh (pauses off-screen)
+// GitHub Contribution Scoreboard (pauses off-screen, syncs with layout.js stats)
 (function initGhScoreboard() {
   const grid = document.getElementById('ghBoardGrid');
   if (!grid) return;
@@ -351,7 +293,7 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     '*': ['00100','00100','11111','01110','01010','10001','00000']
   };
 
-  let slides = ['* 8,183', '576 FORKS', 'V0.8.7'];
+  let slides = ['* 8,300', '578 FORKS', 'V0.8.8'];
   const cells = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -468,31 +410,89 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     else startCycle();
   });
 
-  // Live GitHub stats refresh (public CORS-enabled API with fallback)
-  Promise.all([
-    fetch('https://api.github.com/repos/HuhDept/WinRust').then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch('https://api.github.com/repos/HuhDept/WinRust/releases/latest').then(r => r.ok ? r.json() : null).catch(() => null)
-  ]).then(([repo, rel]) => {
+  window.addEventListener('winrust:stats', e => {
+    const { repo, rel } = e.detail || {};
     if (repo && typeof repo.stargazers_count === 'number') {
-      const stars = repo.stargazers_count;
-      const forks = repo.forks_count || 576;
-      const shortStars = stars >= 1000 ? (stars / 1000).toFixed(1) + 'K' : String(stars);
-      document.getElementById('navStarCount').textContent = shortStars;
-      document.getElementById('mobileGhLink').textContent = 'GitHub (' + shortStars + ')';
-      slides[0] = '* ' + stars.toLocaleString('en-US');
-      slides[1] = forks.toLocaleString('en-US') + ' FORKS';
+      slides[0] = '* ' + repo.stargazers_count.toLocaleString('en-US');
+      slides[1] = (repo.forks_count || 578).toLocaleString('en-US') + ' FORKS';
       if (idx === 0 || idx === 1) renderSlide(idx, false);
     }
     if (rel && rel.tag_name) {
-      const tag = rel.tag_name;
-      document.getElementById('navDownloadBtn').textContent = 'Download ' + tag;
-      document.getElementById('finalDlText').textContent = 'Download WinRust.exe (' + tag + ')';
-      slides[2] = tag.toUpperCase();
+      slides[2] = rel.tag_name.toUpperCase();
       if (idx === 2) renderSlide(idx, false);
     }
-  }).catch(() => {});
+  });
 })();
 
+// Components page category filter
+(function initComponentFilters() {
+  const btns = Array.from(document.querySelectorAll('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll('[data-cat]'));
+  if (!btns.length || !cards.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter');
+      btns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      cards.forEach(card => {
+        const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+})();
+
+// Releases page live GitHub feed (reuses 6-hour cached payload from layout.js)
+(function initReleasesFeed() {
+  const list = document.getElementById('releasesList');
+  if (!list) return;
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function render(releases) {
+    if (!releases || !releases.length) return;
+    list.innerHTML = releases.slice(0, 8).map(rel => {
+      const date = rel.published_at
+        ? new Date(rel.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        : '';
+      const dlText = typeof rel.exeDownloads === 'number' && rel.exeDownloads > 0
+        ? ' · ' + rel.exeDownloads.toLocaleString('en-US') + ' downloads'
+        : '';
+      const body = (rel.body || 'See full release notes on GitHub.').trim();
+      const preview = body.length > 900 ? body.slice(0, 900).trimEnd() + '\n...' : body;
+      return `
+        <article class="release-card">
+          <div class="release-head">
+            <h2 class="release-tag mono">${esc(rel.tag_name || rel.name)}</h2>
+            <span class="release-meta mono">${esc(date)}${esc(dlText)}${rel.prerelease ? ' / Pre-release' : ''}</span>
+          </div>
+          <div class="release-body">${esc(preview)}</div>
+          <div class="release-foot">
+            ${rel.exeUrl ? `<a class="btn-primary-sm" href="${esc(rel.exeUrl)}" target="_blank" rel="noopener noreferrer">Download ${esc(rel.exeName || 'WinRust.exe')}</a>` : ''}
+            <a class="btn-dark" href="${esc(rel.html_url)}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  if (window.__WINRUST_STATS__ && Array.isArray(window.__WINRUST_STATS__.recentReleases)) {
+    render(window.__WINRUST_STATS__.recentReleases);
+  }
+  window.addEventListener('winrust:stats', e => {
+    const recent = e.detail && e.detail.recentReleases;
+    if (Array.isArray(recent) && recent.length) render(recent);
+  });
+})();
 
 // Scroll Progress Bar, Hero Stage Parallax & Varied Component Scroll Animations
 (function initScrollAnimations() {
@@ -500,7 +500,6 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
   const progressBar = document.getElementById('scrollProgress');
   const stageFrame = document.querySelector('.stage-frame');
 
-  // Continuous scroll progress + subtle hero stage depth
   let scrollTicking = false;
   function onScroll() {
     if (scrollTicking) return;
@@ -514,7 +513,6 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
         const wrap = stageFrame.parentElement;
         const rect = wrap ? wrap.getBoundingClientRect() : stageFrame.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        // Progress from 0 (entering lower viewport) -> 1 (settled near top/center)
         const raw = (vh * 0.94 - rect.top) / (vh * 0.72);
         const p = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - p, 3);
@@ -528,6 +526,10 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
       scrollTicking = false;
     });
   }
+  if (window.__winrustScrollHandler) {
+    window.removeEventListener('scroll', window.__winrustScrollHandler);
+  }
+  window.__winrustScrollHandler = onScroll;
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -539,7 +541,6 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     if (delayMs) el.style.setProperty('--rev-delay', delayMs + 'ms');
   }
 
-  // Components section: heading blur-lift, alternating wide rows, native suite grid
   tag(document.querySelector('#platform .sec-title'), 'fade-blur', 0);
   tag(document.querySelector('#platform .sec-sub'), 'up', 80);
   document.querySelectorAll('#wideRows .wide-row').forEach((row) => {
@@ -552,12 +553,10 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     tag(cell, 'up', 40 + (i % 4) * 55);
   });
 
-  // Benchmarks section: heading blur-lift, unified stage zoom-up
   tag(document.querySelector('#benchmarks .sec-title'), 'fade-blur', 0);
   tag(document.querySelector('#benchmarks .sec-sub'), 'up', 70);
   tag(document.getElementById('raceStage'), 'zoom', 110);
 
-  // Open Source section: heading blur-lift, scoreboard zoom-settle, 4 hairline spec columns stagger
   tag(document.querySelector('#opensource .sec-title'), 'fade-blur', 0);
   tag(document.querySelector('#opensource .sec-sub'), 'up', 75);
   tag(document.querySelector('#opensource .gh-board-card'), 'zoom', 100);
@@ -565,7 +564,6 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
     tag(item, 'up', 60 + i * 75);
   });
 
-  // Final CTA section: 3-beat rise
   tag(document.querySelector('.final-cta .sec-title'), 'fade-blur', 0);
   tag(document.querySelector('.final-cta .sec-sub'), 'up', 85);
   tag(document.querySelector('.final-cta .hero-cta'), 'up', 165);
@@ -620,7 +618,6 @@ copyTryCmdBtn.addEventListener('click', () => copyText('plugin-launcher install 
   }
   document.addEventListener('visibilitychange', syncActive);
 
-  // Fallback: exact verbatim Paper Design MeshGradient WebGL2 shader (Apache-2.0)
   function mountPaperFallback() {
     const canvas = document.createElement('canvas');
     mount.innerHTML = '';
@@ -816,7 +813,6 @@ void main() {
     draw(performance.now());
   }
 
-  // Primary: load official @paper-design/shaders@0.0.84 from jsDelivr
   import('https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.84/dist/index.js')
     .then(mod => {
       const { ShaderMount, meshGradientFragmentShader, getShaderColorFromString, ShaderFitOptions } = mod;
@@ -854,4 +850,57 @@ void main() {
     .catch(() => {
       mountPaperFallback();
     });
+})();
+
+// Contributors page live GitHub hydration (6-hour localStorage cache)
+(function initContributorsGrid() {
+  const grid = document.getElementById('contributorsGrid');
+  if (!grid) return;
+
+  const KEY = 'winrust_gh_contribs_v1';
+  const TTL = 6 * 60 * 60 * 1000;
+
+  function esc(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function render(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    grid.innerHTML = items.slice(0, 24).map(c => {
+      const commits = Number(c.contributions || 0);
+      return `
+        <a class="contrib-card" href="${esc(c.html_url || ('https://github.com/' + c.login))}" target="_blank" rel="noopener noreferrer">
+          <img class="contrib-avatar" src="${esc(c.avatar_url)}" alt="${esc(c.login)} avatar" width="44" height="44" loading="lazy">
+          <div class="contrib-info">
+            <span class="contrib-name">@${esc(c.login)}</span>
+            <span class="contrib-commits mono">${commits.toLocaleString('en-US')} ${commits === 1 ? 'commit' : 'commits'}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (cached && Array.isArray(cached.items)) {
+      render(cached.items);
+      if (Date.now() - cached.ts < TTL) return;
+    }
+  } catch (e) {}
+
+  fetch('https://api.github.com/repos/HuhDept/WinRust/contributors?per_page=24')
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (Array.isArray(data) && data.length) {
+        const compact = data.map(c => ({
+          login: c.login,
+          contributions: c.contributions,
+          avatar_url: c.avatar_url,
+          html_url: c.html_url
+        }));
+        try { localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), items: compact })); } catch (e) {}
+        render(compact);
+      }
+    })
+    .catch(() => {});
 })();

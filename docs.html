@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install &amp; Docs | WinRust</title>
+<meta name="description" content="Install WinRust on Windows 10 or 11 x64, verify official binaries before launching, or build from source with Rust 1.88+, or roll back cleanly to stock Windows.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="siteHeader"></header>
+
+<main id="main">
+  <section class="page-hero page-hero--docs">
+    <div class="wrap">
+      <h1>Install, verify, and roll back</h1>
+      <p class="sec-sub">
+        Everything you need to run WinRust on Windows 10 or 11 x64, verify official binaries before launching, or build from source.
+      </p>
+    </div>
+  </section>
+
+  <section class="sub-section sub-section--docs">
+    <div class="wrap docs-grid">
+      <nav class="docs-nav" aria-label="Documentation sections">
+        <a href="#install">Quick Install</a>
+        <a href="#cli">PowerShell CLI</a>
+        <a href="*verify">Verify Checksums</a>
+        <a href="#build">Build from Source</a>
+        <a href="#rollback">Uninstall &amp; Rollback</a>
+      </nav>
+
+      <div class="docs-content">
+        <section class="doc-block" id="install">
+          <h2>Quick Install</h2>
+          <p>Download the latest <code>WinRust.exe</code> from official GitHub Releases and run it. The guided installer lets you pick individual apps (such as only <code>topbar</code> or <code>rust-explorer</code>) or the complete native shell.</p>
+          <ul class="doc-list">
+            <li>Requires Windows 10 or Windows 11 (x64).</li>
+            <li>Zero .NET, WebView2, or Electron dependencies.</li>
+            <li>Includes 12 built-in interface languages.</li>
+          </ul>
+          <div class="page-hero-actions">
+            <a class="btn-primary-sm" href="https://github.com/HuhDept/WinRust/releases/latest" target="_blank" rel="noopener noreferrer">Download WinRust.exe</a>
+            <a class="btn-dark" href="releases.html">View all releases</a>
+          </div>
+        </section>
+
+        <section class="doc-block" id="cli">
+          <h2>PowerShell CLI</h2>
+          <p>Prefer scripting or installing specific modules? Use <code>plugin-launcher</code> from PowerShell:</p>
+          <div class="code-box mono">
+            <code>plugin-launcher install all rust-explorer --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install all rust-explorer --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+          <p>To install a single component without touching the rest of Windows:</p>
+          <div class="code-box mono">
+            <code>plugin-launcher install topbar --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install topbar --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </section>
+
+        <section class="doc-block" id="verify">
+          <h2>Verify Checksums &amp; Signatures</h2>
+          <p>Every official release ships with a <code>manifest.txt</code> file containing SHA256 hashes for all binaries, and the built-in updater verifies Ed25519 signatures before applying updates.</p>
+          <div class="code-box mono">
+            <code>Get-FileHash .\
+WinRust.exe -Algorithm SHA256</code>
+            <button type="button" class="btn-dark" data-copy="Get-FileHash .\WinRust.exe -Algorithm SHA256" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+          <p>Compare the output hash against the corresponding line in <code>manifest.txt</code> on the <a href="https://github.com/HuhDept/WinRust/releases" target="_blank" rel="noopener noreferrer" style="color:var(--rust-light);text-decoration:underline;text-underline-offset:3px;">HuhDept/WinRust Releases</a> page.</p>
+        </section>
+
+        <section class="doc-block" id="build">
+          <h2>Build from Source</h2>
+          <p>WinRust is dual-licensed under MIT OR Apache-2.0. To compile locally on Windows, install Rust 1.88+ with the MSVC toolchain:</p>
+          <div class="code-box mono">
+            <code>git clone https://github.com/HuhDept/WinRust.git &amp;&amp; cd WinRust &amp;&amp; cargo build --release</code>
+            <button type="button" class="btn-dark" data-copy="git clone https://github.com/HuhDept/WinRust.git &amp;&amp; cd WinRust &amp;&amp; cargo build --release" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </section>
+
+        <section class="doc-block" id="rollback">
+          <h2>Uninstall &amp; Rollback</h2>
+          <p>WinRust never deletes or patches stock Windows system files. You can revert to default Windows <code>explorer.exe</code> cleanly at any time via the WinRust uninstaller or Settings.</p>
+          <ul class="doc-list">
+            <li>Open Settings or run the WinRust uninstaller to restore stock shell entries.</li>
+            <li>Sign out and back in (or restart <code>explorer.exe</code>) to return to the default taskbar immediately.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+<script src="layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

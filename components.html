@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Components | WinRust</title>
+<meta name="description" content="Explore every standalone native Win32 Rust app in WinRust: taskbar, File Explorer, NTFS search, Task Manager, Settings, and system utilities.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23181c24' stroke='%23343d50' stroke-width='2'/%3E%3Crect x='11' y='11' width='19.5' height='19.5' rx='3' fill='%232997ff'/%3E%3Crect x='11' y='33.5' width='19.5' height='19.5' rx='3' fill='%230078d4'/%3E%3Ccircle cx='44' cy='32' r='14' fill='none' stroke='%23ea5b25' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="siteHeader"></header>
+
+<main id="main">
+  <section class="page-hero page-hero--components">
+    <div class="wrap">
+      <h1>Modular native Win32 apps</h1>
+      <p class="sec-sub">
+        Install one replacement or the entire desktop shell. Each component is a standalone Rust binary with zero .NET or Electron runtime overhead.
+      </p>
+      <div class="page-hero-actions">
+        <a class="btn-primary-sm" href="https://github.com/HuhDept/WinRust/releases/latest" target="_blank" rel="noopener noreferrer">Download WinRust.exe</a>
+        <a class="btn-dark" href="docs.html#install">CLI install options</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 1: 4 Featured Visual Apps (2x2 Screenshot Gallery) -->
+  <section class="sub-section sub-section--gallery">
+    <div class="wrap">
+      <div class="filter-bar" role="group" aria-label="Filter components by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All apps</button>
+        <button type="button" class="filter-btn" data-filter="shell" aria-pressed="false">Shell &amp; UI</button>
+        <button type="button" class="filter-btn" data-filter="files" aria-pressed="false">Files &amp; Search</button>
+        <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">System Utilities</button>
+      </div>
+
+      <div class="comp-grid">
+        <article class="comp-card" data-cat="shell">
+          <div class="comp-shot">
+            <img src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/taskbar.webp" alt="WinRust taskbar and quick settings screenshot">
+          </div>
+          <div class="comp-body">
+            <div class="comp-top">
+              <h3>Taskbar &amp; Shell</h3>
+              <span class="comp-bin mono">topbar + reshell</span>
+            </div>
+            <p>Dock on top, bottom, left, or right with native Win32 rendering, virtual desktops, quick settings, multi-monitor tray support, and ~7.7 MB idle RAM.</p>
+            <div class="comp-cmd">
+              <code class="mono">plugin-launcher install topbar --yes</code>
+              <button type="button" class="btn-dark" data-copy="plugin-launcher install topbar --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="comp-card" data-cat="files">
+          <div class="comp-shot">
+            <img src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/explorer.webp" alt="rust-explorer file manager screenshot">
+          </div>
+          <div class="comp-body">
+            <div class="comp-top">
+              <h3>File Explorer</h3>
+              <span class="comp-bin mono">rust-explorer</span>
+            </div>
+            <p>Tabbed file manager opening cold folder windows in 60 ms, with WSL, OneDrive, network shares, and multi-core ZIP/7z archiving up to 64x faster than stock Windows.</p>
+            <div class="comp-cmd">
+              <code class="mono">plugin-launcher install rust-explorer --yes</code>
+              <button type="button" class="btn-dark" data-copy="plugin-launcher install rust-explorer --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="comp-card" data-cat="system">
+          <div class="comp-shot">
+            <img src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/task-manager.webp" alt="rtaskmgr-win32 Task Manager screenshot">
+          </div>
+          <div class="comp-body">
+            <div class="comp-top">
+              <h3>Task Manager</h3>
+              <span class="comp-bin mono">rtaskmgr-win32</span>
+            </div>
+            <p>Opens on Ctrl+Shift+Esc with real-time process metrics, startup boot timings, DPC latency checks, and Game or Work performance profiles.</p>
+            <div class="comp-cmd">
+              <code class="mono">plugin-launcher install rtaskmgr-win32 --yes</code>
+              <button type="button" class="btn-dark" data-copy="plugin-launcher install rtaskmgr-win32 --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="comp-card" data-cat="shell">
+          <div class="comp-shot">
+            <img src="https://raw.githubusercontent.com/HuhDept/WinRust/main/docs/screenshots/settings.webp" alt="WinRust Settings screenshot">
+          </div>
+          <div class="comp-body">
+            <div class="comp-top">
+              <h3>Settings</h3>
+              <span class="comp-bin mono">winrust-settings</span>
+            </div>
+            <p>Native Win32 control panel for themes (including Ruby and custom accents), taskbar docking, multi-monitor rules, and global hotkeys.</p>
+            <div class="comp-cmd">
+              <code class="mono">plugin-launcher install settings --yes</code>
+              <button type="button" class="btn-dark" data-copy="plugin-launcher install settings --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: Lightweight Native Utilities (Dedicated Hairline Spec Grid) -->
+  <section class="sub-section sub-section--utilities">
+    <div class="wrap">
+      <h2 class="sec-title" style="font-size:clamp(22px,2.8vw,30px);">Instant search &amp; lightweight native utilities</h2>
+      <p class="sec-sub">Standalone Win32 tools built to launch in milliseconds with zero UWP or MMC overhead.</p>
+
+      <div class="util-spec-grid">
+        <article class="util-spec-cell" data-cat="files">
+          <div class="comp-top">
+            <h3>Instant Search</h3>
+            <span class="comp-bin mono">rust-search</span>
+          </div>
+          <p>Reads the NTFS Master File Table (MFT) directly to search an entire C: drive in ~45 ms, plus inline calculations and Win+R commands.</p>
+          <div class="comp-cmd">
+            <code class="mono">plugin-launcher install rust-search --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install rust-search --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </article>
+
+        <article class="util-spec-cell" data-cat="system">
+          <div class="comp-top">
+            <h3>Notepad</h3>
+            <span class="comp-bin mono">rust-notepad</span>
+          </div>
+          <p>Instant-opening plain text editor built directly on Win32 without UWP startup lag or background telemetry.</p>
+          <div class="comp-cmd">
+            <code class="mono">plugin-launcher install notepad --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install notepad --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </article>
+
+        <article class="util-spec-cell" data-cat="system">
+          <div class="comp-top">
+            <h3>Calculator</h3>
+            <span class="comp-bin mono">rust-calc</span>
+          </div>
+          <p>Lightweight native calculator with standard, scientific, and programmer modes that launches immediately.</p>
+          <div class="comp-cmd">
+            <code class="mono">plugin-launcher install calculator --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install calculator --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </article>
+
+        <article class="util-spec-cell" data-cat="system">
+          <div class="comp-top">
+            <h3>Regedit</h3>
+            <span class="comp-bin mono">rust-regedit</span>
+          </div>
+          <p>Fast Registry Editor with instant key search, bookmarks, and clean keyboard navigation.</p>
+          <div class="comp-cmd">
+            <code class="mono">plugin-launcher install regedit --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install regedit --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </article>
+
+        <article class="util-spec-cell" data-cat="system">
+          <div class="comp-top">
+            <h3>Disk Management</h3>
+            <span class="comp-bin mono">diskmgmt</span>
+          </div>
+          <p>Native partition and volume overview without waiting for the legacy Microsoft Management Console.</p>
+          <div class="comp-cmd">
+            <code class="mono">plugin-launcher install diskmgmt --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install diskmgmt --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </article>
+
+        <article class="util-spec-cell" data-cat="files">
+          <div class="comp-top">
+            <h3>PhotoView</h3>
+            <span class="comp-bin mono">photoview</span>
+          </div>
+          <p>Hardware-accelerated native image viewer supporting WebP, PNG, JPEG, and RAW files with instant folder stepping.</p>
+          <div class="comp-cmd">
+            <code class="mono">plugin-launcher install photoview --yes</code>
+            <button type="button" class="btn-dark" data-copy="plugin-launcher install photoview --yes" style="height:28px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+<script src="layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
